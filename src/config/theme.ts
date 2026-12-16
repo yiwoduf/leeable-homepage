@@ -29,13 +29,11 @@ export const FONT_PAIRS: Record<FontPairKey, FontPair> = {
 };
 
 /**
- * Apply the static, non-theme design tokens (accent, fonts, motion-derived
- * reveal timing) to the document root. Run once at startup; the dark/light
- * token swap is handled separately by `useTheme`.
+ * Apply the static, non-theme design tokens (fonts, motion-derived reveal
+ * timing) to the document root. Run once at startup; the dark/light token
+ * swap — including the per-theme accent — is handled separately by `useTheme`.
  */
 export function applyDesignTokens(root: HTMLElement = document.documentElement): void {
-  root.style.setProperty('--accent', siteConfig.accent);
-
   const fp = FONT_PAIRS[siteConfig.fontPair] ?? FONT_PAIRS.modern;
   root.style.setProperty('--font-display', fp.display);
   root.style.setProperty('--font-body', fp.body);

@@ -35,7 +35,8 @@ square.
 
 | Knob | Values |
 |---|---|
-| `accent` | any hex |
+| `accent` | any hex — accent on the **dark** theme |
+| `accentLight` | any hex — accent on the **light** theme (deeper, for contrast on the pale background) |
 | `hero3d` | `'puzzle' | 'rubik' | 'network' | 'crystal' | 'core'` |
 | `defaultTheme` | `'dark' | 'light'` (a returning visitor's saved choice wins) |
 | `fontPair` | `'modern' | 'plex' | 'editorial'` |
@@ -45,6 +46,10 @@ square.
 | `motion` | `0`–`10` (drives reveal timing + 3D speed) |
 
 Valid options are also the unions in `types/design.ts`.
+
+Changing the accent touches three places: `accent` / `accentLight` here, the
+matching first-paint fallbacks in `src/styles/tokens.css`, and the hard-coded
+fill in `public/favicon.svg` (see styling.md → Theming).
 
 ## 3. Other spots
 

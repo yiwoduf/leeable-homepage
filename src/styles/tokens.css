@@ -10,7 +10,7 @@
 
 /* ---- Design tokens : DARK (default) ---- */
 :root {
-  --accent: #FF5A1F;
+  --accent: #5A9BF2;
   --accent-soft: color-mix(in oklab, var(--accent) 18%, transparent);
   --accent-ink: #0a0a0b;
 
@@ -54,6 +54,7 @@ html[data-lang='ko'] {
 
 /* ---- Design tokens : LIGHT ---- */
 [data-theme="light"] {
+  --accent: #3B7DD8;
   --accent-ink: #fff;
   --bg: #f4f2ee;
   --bg-2: #f3f2ef;

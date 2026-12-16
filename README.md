@@ -26,7 +26,8 @@ autocomplete will offer the valid options for each field.
 ```ts
 export const siteConfig = {
   defaultTheme: 'dark',     // 'dark' | 'light'  (visitor's choice is remembered)
-  accent: '#2A6FDB',        // any hex — curated options in src/config/theme.ts
+  accent: '#5A9BF2',        // any hex — accent on the dark theme
+  accentLight: '#3B7DD8',   // any hex — accent on the light theme
   fontPair: 'modern',       // 'modern' | 'plex' | 'editorial'
   background: 'grid',       // 'grid' | 'dots' | 'glow' | 'plain'
   nav: 'icons',             // 'icons' | 'labels' | 'dots'
@@ -38,7 +39,7 @@ export const siteConfig = {
 ```
 
 - **Change the 3D object** → set `hero3d`.
-- **Change the accent color** → set `accent` (see `ACCENTS_CLASSIC` / `ACCENTS_NEON` in `src/config/theme.ts`).
+- **Change the accent color** → set `accent` (dark) and `accentLight` (light); mirror both in `src/styles/tokens.css` and update `public/favicon.svg`.
 - **Edit content** (experience, projects, skills, …) → `src/data/portfolio.ts` (EN) and `src/data/portfolio.ko.ts` (KO).
 - **Edit UI strings / section titles** → `src/i18n/ui.ts` (both languages, type-checked).
 - **Replace the résumé** → drop a new PDF in `public/` and update `identity.resume`.

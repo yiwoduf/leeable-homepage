@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ThemeMode, ThemePreference } from '../types/design';
-import { siteConfig } from '../config/site';
+import { accentFor, siteConfig } from '../config/site';
 
 const STORAGE_KEY = 'leeable:theme';
 const SYSTEM_QUERY = '(prefers-color-scheme: dark)';
@@ -46,6 +46,7 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.style.setProperty('--accent', accentFor(theme));
   }, [theme]);
 
   const setPreference = useCallback((next: ThemePreference) => {

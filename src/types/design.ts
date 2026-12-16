@@ -26,8 +26,10 @@ export interface FontPair {
 export interface SiteConfig {
   /** Theme the site loads with (a returning visitor's choice overrides this). */
   defaultTheme: ThemeMode;
-  /** Accent color (hex). Drives links, highlights, the 3D object, etc. */
+  /** Accent color (hex) on the dark theme. Drives links, highlights, the 3D object, etc. */
   accent: string;
+  /** Accent color (hex) on the light theme — deeper, so it holds contrast on a pale background. */
+  accentLight: string;
   fontPair: FontPairKey;
   background: BackgroundVariant;
   nav: NavStyle;
