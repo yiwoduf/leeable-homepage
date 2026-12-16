@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { siteConfig, motionFactor } from './config/site';
+import { siteConfig, accentFor, motionFactor } from './config/site';
 import { useTheme } from './hooks/useTheme';
 import { useReveal } from './hooks/useReveal';
 import { useScrollSpy } from './hooks/useScrollSpy';
@@ -28,7 +28,7 @@ import {
  * `LanguageProvider`).
  */
 export function App() {
-  const { isDark, preference, setPreference } = useTheme();
+  const { theme, isDark, preference, setPreference } = useTheme();
   const { active } = useScrollSpy();
   const headerHidden = useHideOnScroll();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -62,7 +62,7 @@ export function App() {
           identity={identity}
           layout={siteConfig.heroLayout}
           hero3d={siteConfig.hero3d}
-          accent={siteConfig.accent}
+          accent={accentFor(theme)}
           motion={motionFactor}
           dark={isDark}
         />

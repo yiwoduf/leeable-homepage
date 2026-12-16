@@ -33,9 +33,10 @@ The `SettingsModal` (gear button in `TopBar`) lets visitors switch theme (dark/l
 ## Boot sequence
 
 `index.html` → `src/main.tsx`:
-1. `applyDesignTokens()` (config/theme.ts) writes `--accent`, font vars, and
+1. `applyDesignTokens()` (config/theme.ts) writes font vars and
    motion-derived `--reveal-shift` / `--reveal-dur` to `<html>` **before first
-   paint** (avoids a flash).
+   paint** (avoids a flash). `--accent` is NOT written here — it is per-theme,
+   so `useTheme` owns it (see styling.md → Theming).
 2. `createRoot(#root).render(<StrictMode><App/></StrictMode>)`.
 
 `App.tsx` wires the hooks, then renders fixed chrome + a `<main>` of 7 sections:
@@ -108,7 +109,9 @@ scripts/
   → passed as props from `App.tsx` into section components. To change copy, edit
   `portfolio.ts` only (one exception — see content-and-config.md).
 - **Design** flows from `config/site.ts` → `applyDesignTokens()` writes CSS vars
-  + props into components (accent, hero3d variant, layout, motion).
+  + props into components (hero3d variant, layout, motion). The accent is the
+  one theme-dependent knob: `accentFor(theme)` (config/site.ts) feeds both
+  `useTheme` (→ `--accent`) and `App.tsx` (→ `HeroSection` → 3D engine).
 - **Scroll/reveal state** is imperative and lives on the document root as
   attributes/CSS vars (`data-theme`, `data-pull`, `--pull`, `--pull-label`,
   `data-scrolldir`, and per-element `data-revealed`). Hooks set them; CSS reacts.

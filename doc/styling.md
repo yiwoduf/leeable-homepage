@@ -27,8 +27,20 @@ plain (BEM-ish but loose); components attach classes, CSS owns the look.
 
 - Dark is the default (`:root` tokens, `color-scheme: dark`). Light swaps tokens
   under `[data-theme="light"]`. `useTheme` flips `<html data-theme>` and persists.
-- `--accent` is set at runtime by `applyDesignTokens()` from `siteConfig.accent`
-  (so changing the config recolors everything: links, highlights, glow, 3D).
+- `--accent` is **per-theme**: `siteConfig.accent` (dark, `#5A9BF2`) and
+  `siteConfig.accentLight` (light, `#3B7DD8`). `useTheme` writes
+  `accentFor(theme)` to `<html>` whenever the resolved theme changes, and
+  `App.tsx` passes the same value to the 3D hero — so changing the config
+  recolors everything: links, highlights, glow, 3D.
+  - WHY two values: one blue cannot serve both backgrounds. The bright blue
+    reads ~7:1 on the dark `--bg` but washes out on the pale light `--bg`; the
+    deeper blue holds on light but looks dim on dark, especially on thin
+    strokes (script name, 1px rules, nav icons).
+  - `tokens.css` carries the same two hexes (`:root` and
+    `[data-theme="light"]`) as the **first-paint fallback** before React
+    mounts. Keep them in sync with `site.ts` or the accent flashes on load.
+  - `public/favicon.svg` is a static file with the dark accent hard-coded —
+    update it by hand when the accent changes.
 - Fonts come from `FONT_PAIRS[siteConfig.fontPair]`, written to `--font-*`.
   (Web fonts themselves are loaded in `index.html`.)
 
